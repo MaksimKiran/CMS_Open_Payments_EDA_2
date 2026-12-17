@@ -1,0 +1,139 @@
+C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT\.venv312\Scripts\python.exe C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT_VERSION2\code\embedding.py
+Graph: 1,927 nodes, 26,263 edges
+
+node2vec K-means (k=5) on specialties: silhouette = 0.140, sizes = [6, 1, 31, 6, 77]
+
+Agreement (0 = none, 1 = identical):
+  specialties: node2vec vs set A: ARI = 0.061, NMI = 0.177
+  specialties: node2vec vs set B: ARI = 0.050, NMI = 0.273
+  specialties: node2vec vs set C: ARI = 0.074, NMI = 0.258
+  all nodes: node2vec vs Louvain: ARI = 0.213, NMI = 0.449
+
+Set A (rows) vs node2vec (columns), k=5:
+node2vec  0  1   2  3   4
+set A
+0         6  1   6  1  43
+1         0  0  25  5  22
+2         0  0   0  0   4
+3         0  0   0  0   6
+4         0  0   0  0   2
+
+Set B (rows) vs node2vec (columns), k=5:
+node2vec  0  1   2  3   4
+set B
+0         5  0  31  5  21
+1         0  0   0  0  24
+2         0  0   0  0   1
+3         0  0   0  0   5
+4         1  1   0  1  26
+
+Set C (rows) vs node2vec (columns), k=5:
+node2vec  0  1   2  3   4
+set C
+0         6  0   9  2  13
+1         0  1   0  0  22
+2         0  0   0  0  24
+3         0  0  22  4  17
+4         0  0   0  0   1
+
+node2vec K-means on specialties for different k (ARI_A/B/C = agreement with each clustering version, stability = agreement between the two training seeds):
+ k  silhouette  smallest_cluster  stability  ARI_A  ARI_B  ARI_C
+ 3       0.112                27      0.412  0.256  0.139  0.173
+ 4       0.139                 6      0.653  0.139  0.132  0.154
+ 5       0.140                 1      0.803  0.061  0.050  0.074
+ 6       0.109                 6      0.552  0.155  0.199  0.240
+ 7       0.116                 6      0.518  0.128  0.089  0.161
+ 8       0.159                 1      0.601  0.086  0.039  0.095
+
+Stability of the other clusterings (seed 42 vs seed 7):
+  specialties, k=5: ARI = 0.803, NMI = 0.749
+  all nodes, k=6: ARI = 0.787, NMI = 0.783
+
+Specialties per node2vec cluster (k=5):
+
+Cluster 0 (6 specialties):
+['Advanced Practice Dental Therapist', 'Dental Assistant', 'Dental Hygienist', 'Dental Laboratory Technician', 'Dental Therapist', 'Denturist']
+
+Cluster 1 (1 specialties):
+['Clinical Pharmacology']
+
+Cluster 2 (31 specialties):
+['Addiction (Substance Use Disorder)', 'Administrator', 'Ambulatory Care', 'Case Management', 'College Health', 'Continuing Education/Staff Development', 'Diabetes Educator', 'Emergency', 'Gastroenterology', 'Hemodialysis', 'Home Health', 'Hospice', 'Infection Control', 'Infusion Therapy', 'Lactation Consultant', 'Licensed Practical Nurse', 'Licensed Vocational Nurse', 'Maternal Newborn', 'Neonatal Intensive Care', 'Nephrology', 'Obstetric, High-Risk', 'Obstetric, Inpatient', 'Orthopedic', 'Otorhinolaryngology & Head-Neck', 'Pain Management', 'Perinatal', 'Registered Nurse', 'Registered Nurse First Assistant', 'Reproductive Endocrinology/Infertility', "Women's Health Care, Ambulatory", 'Wound Care']
+
+Cluster 3 (6 specialties):
+['Psychiatric/Mental Health, Adult', 'Psychiatric/Mental Health, Child & Adolescent', 'Psychiatric/Mental Health, Child & Family', 'Psychiatric/Mental Health, Community', 'Psychiatric/Mental Health, Geropsychiatric', 'School']
+
+Cluster 4 (77 specialties):
+['Acute Care', 'Adult Health', 'Advanced Practice Midwife', 'Allergy & Immunology', 'Anesthesiologist Assistant', 'Anesthesiology', 'Assistant, Podiatric', 'Cardiac Rehabilitation', 'Chiropractor', 'Chronic Care', 'Clinical Nurse Specialist', 'Colon & Rectal Surgery', 'Community Health', 'Community Health/Public Health', 'Critical Care Medicine', 'Dentist', 'Dermatology', 'Electrodiagnostic Medicine', 'Emergency Medicine', 'Enterostomal Therapy', 'Family', 'Family Health', 'Family Medicine', 'Flight', 'General Practice', 'Gerontology', 'Hospitalist', 'Independent Medical Examiner', 'Integrative Medicine', 'Internal Medicine', 'Legal Medicine', 'Long-Term Care', 'Medical', 'Medical Genetics', 'Medical-Surgical', 'Neonatal', 'Neonatal, Critical Care', 'Neurological Surgery', 'Neuromusculoskeletal Medicine & OMM', 'Neuromusculoskeletal Medicine, Sports Medicine', 'Neuroscience', 'Nuclear Medicine', 'Nurse Anesthetist, Certified Registered', 'Nurse Practitioner', 'Obstetrics & Gynecology', 'Occupational Health', 'Oncology', 'Oncology, Pediatrics', 'Ophthalmology', 'Optometrist', 'Oral & Maxillofacial Surgery', 'Orthopaedic Surgery', 'Otolaryngology', 'Pain Medicine', 'Pathology', 'Pediatrics', 'Pediatrics, Critical Care', 'Perioperative', 'Phlebology', 'Physical Medicine & Rehabilitation', 'Physician Assistant', 'Plastic Surgery', 'Podiatrist', 'Preventive Medicine', 'Primary Care', 'Psychiatric/Mental Health', 'Psychiatry & Neurology', 'Radiology', 'Rehabilitation', 'Surgery', 'Surgical', 'Technician/Technologist', 'Thoracic Surgery (Cardiothoracic Vascular Surgery)', 'Transplant Surgery', 'Transplantation', 'Urology', "Women's Health"]
+
+Closest specialties to Internal Medicine (its clusters in A/B/C: [3, 2, 4]):
+                     cosine  A  B  C
+Family               0.473  3  3  2
+Pediatrics           0.455  2  1  2
+Family Medicine      0.429  3  3  2
+Nurse Practitioner   0.419  3  3  2
+Hospitalist          0.411  0  1  2
+
+Closest specialties to Dentist (its clusters in A/B/C: [0, 1, 1]):
+                               cosine  A  B  C
+Dental Laboratory Technician   0.506  0  0  0
+Oral & Maxillofacial Surgery   0.489  0  4  1
+Denturist                      0.485  0  0  0
+Dental Hygienist               0.479  0  4  0
+Dental Assistant               0.465  0  0  0
+
+Closest specialties to Independent Medical Examiner (its clusters in A/B/C: [0, 4, 1]):
+                                         cosine  A  B  C
+Reproductive Endocrinology/Infertility   0.577  1  0  3
+Phlebology                               0.449  1  4  3
+Neonatal Intensive Care                  0.440  1  0  3
+Community Health/Public Health           0.426  1  0  3
+Cardiac Rehabilitation                   0.417  1  0  0
+
+[Figure embedding_specialties_map.png] t-SNE map of the specialties. 4 panels = the same points colored by set A, B, C and by node2vec.
+Map reliability (trustworthiness, 1 = neighbors in the map are real neighbors): 0.804
+How well the colors form separate groups (silhouette: 1 = clearly separate, 0 = mixed, below 0 = wrong group), in the 64-dimensional embedding and in the 2D map:
+                 panel  silhouette_embedding  silhouette_2D_map
+                 Set A                -0.007             -0.173
+                 Set B                 0.003             -0.156
+                 Set C                 0.021             -0.195
+node2vec K-means (k=5)                 0.137              0.224
+For each cluster: mean cosine similarity inside the cluster vs to the other specialties (a bigger gap = a tighter cluster):
+                 panel  cluster  size  within  to_others   gap
+                 Set A        0    57   0.204      0.171 0.034
+                 Set A        1    52   0.249      0.154 0.095
+                 Set A        2     4   0.217      0.170 0.047
+                 Set A        3     6   0.544      0.208 0.336
+                 Set A        4     2   0.244      0.143 0.101
+                 Set B        0    62   0.235      0.145 0.090
+                 Set B        1    24   0.277      0.164 0.113
+                 Set B        3     5   0.577      0.210 0.367
+                 Set B        4    29   0.217      0.179 0.039
+                 Set C        0    30   0.189      0.177 0.012
+                 Set C        1    23   0.183      0.161 0.022
+                 Set C        2    24   0.397      0.169 0.227
+                 Set C        3    43   0.273      0.160 0.113
+node2vec K-means (k=5)        0     6   0.703      0.122 0.581
+node2vec K-means (k=5)        2    31   0.468      0.138 0.330
+node2vec K-means (k=5)        3     6   0.721      0.151 0.570
+node2vec K-means (k=5)        4    77   0.207      0.144 0.063
+
+Share of paying companies two specialties have in common (0 = none, 1 = all): nearest 5 in the embedding = 0.326, random pairs = 0.110
+
+[Figure embedding_all_nodes_map.png] t-SNE map of all nodes (dots = companies, squares = specialties), colored by Louvain community.
+Map reliability (trustworthiness): 0.952
+Silhouette (embedding / 2D map) of: Louvain communities = 0.135 / 0.149, node2vec K-means (k=6) = 0.142 / 0.159, company vs specialty = 0.097 / 0.027
+Share of a specialty's 5 nearest nodes that are companies: 0.45 (companies are 0.94 of all other nodes)
+Per Louvain community (nodes, specialties among them, mean silhouette in the embedding):
+           nodes  specialties  mean_silhouette
+community
+0            324            8            0.047
+1            140            9            0.476
+2            442           10            0.060
+3            358           77            0.052
+4            478           10            0.238
+5            185            7            0.100
+
+Saved embeddings.csv to C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT_VERSION2\data\embedding and figures to C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT_VERSION2\visualizations\embedding
+
+Process finished with exit code 0

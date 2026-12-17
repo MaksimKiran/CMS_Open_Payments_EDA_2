@@ -1,0 +1,153 @@
+C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT\.venv312\Scripts\python.exe C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT_VERSION2\code\stats.py 
+Gini coefficient (recipient totals): 0.9287
+Top 1% of recipients receive 66.8% of total payments
+Top 5% of recipients receive 85.6% of total payments
+Top 10% of recipients receive 90.3% of total payments
+Saved visualizations in folder.
+
+--- Amount summary (raw histogram) ---
+Rows: 15,461,299, total $2,745,100,006, mean $177.55, max $91,082,706.03
+Amount quantiles (USD): {0.001: 0.36, 0.01: 1.59, 0.05: 5.72, 0.25: 15.31, 0.5: 20.36, 0.75: 29.02, 0.95: 225.87, 0.99: 3000.0, 0.999: 11600.0}
+Share of rows below $10 / $100 / $1,000: [0.107, 0.881, 0.976]
+
+--- Log amount (log histogram) --- mean 3.296, std 1.160, skewness 1.933, excess kurtosis 6.302 (both are 0 for a normal curve)
+ log_from       usd_from    rows  share local_peak
+    0.000          0.000   44115  0.003           
+    0.500          0.649  125941  0.008           
+    1.000          1.718  233383  0.015           
+    1.500          3.482  509711  0.033           
+    2.000          6.389  988552  0.064           
+    2.500         11.182 4909129  0.318           
+    3.000         19.086 5313064  0.344   <-- peak
+    3.500         32.115  872533  0.056           
+    4.000         53.598  457997  0.030           
+    4.500         89.017  960029  0.062   <-- peak
+    5.000        147.413  299737  0.019           
+    5.500        243.692  152535  0.010           
+    6.000        402.429  132169  0.009           
+    6.500        664.142  112205  0.007           
+    7.000      1,095.633   97145  0.006           
+    7.500      1,807.042   97261  0.006   <-- peak
+    8.000      2,979.958   88792  0.006           
+    8.500      4,913.769   38629  0.002           
+    9.000      8,102.084   15882  0.001           
+    9.500     13,358.727    6017  0.000           
+   10.000     22,025.466    2786  0.000           
+   10.500     36,314.503    1406  0.000           
+   11.000     59,873.142     900  0.000           
+   11.500     98,714.771     588  0.000           
+   12.000    162,753.791     348  0.000           
+   12.500    268,336.287     211  0.000           
+   13.000    442,412.392     121  0.000           
+   13.500    729,415.370      55  0.000           
+   14.000  1,202,603.284      25  0.000           
+   14.500  1,982,758.264      16  0.000           
+   15.000  3,269,016.372       9  0.000           
+   15.500  5,389,697.476       2  0.000           
+   16.000  8,886,109.521       1  0.000           
+   16.500 14,650,718.429       0  0.000           
+   17.000 24,154,951.754       4  0.000   <-- peak
+   17.500 39,824,783.398       0  0.000           
+   18.000 65,659,968.137       1  0.000           
+
+Rows with log amount 4.5 to 5.5 (about $90 to $244): 1,259,766
+Their top payment natures (share): {'Food and Beverage': 0.83, 'Travel and Lodging': 0.118, 'Education': 0.027, 'Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program': 0.006, 'Consulting Fee': 0.006}
+Their most common exact amounts (USD, rounded): {125.0: 110452, 122.0: 40724, 100.0: 35912, 150.0: 28792, 124.0: 28436, 121.0: 27516, 120.0: 25743, 123.0: 22443, 119.0: 19380, 99.0: 19331}
+
+--- Q-Q plot as numbers: actual log amount vs what a normal curve would give ---
+ quantile  actual  normal_expected  difference
+    0.001   0.307           -0.289       0.597
+    0.010   0.952            0.597       0.355
+    0.050   1.905            1.388       0.518
+    0.250   2.792            2.513       0.279
+    0.500   3.062            3.296      -0.234
+    0.750   3.402            4.078      -0.676
+    0.950   5.424            5.204       0.221
+    0.990   8.007            5.994       2.013
+    0.999   9.359            6.880       2.479
+
+--- Lorenz curve as numbers ---
+Recipients: 988,992. Share of money held by the smallest 50% / 90% / 99% of recipients: [0.0115, 0.097, 0.332]
+
+--- Violin / ECDF by specialty (top 10 by payment count) ---
+                                  rows  row_share  money_share  median_usd   p95_usd    p99_usd        max_usd  mean_log  std_log
+Covered_Recipient_Specialty_1                                                                                                    
+Internal Medicine              3799141      0.246        0.221      20.580   350.000  3,480.000  2,725,000.000     3.327    1.211
+Family                         1499092      0.097        0.021      18.700   109.940    279.000  1,619,275.550     3.037    0.781
+Physician Assistant            1394057      0.090        0.022      19.220   115.310    500.000    178,512.130     3.046    0.856
+Family Medicine                1153000      0.075        0.020      17.730    70.000    671.950  3,082,225.000     2.983    0.756
+Nurse Practitioner             1126224      0.073        0.018      19.040   117.970    534.200     76,840.100     3.065    0.847
+Psychiatry & Neurology          874892      0.057        0.065      20.900   665.000  3,915.112  4,494,860.910     3.332    1.346
+Dermatology                     577089      0.037        0.039      20.430   431.990  4,500.000  1,678,253.330     3.236    1.315
+Psychiatric/Mental Health       437283      0.028        0.008      18.480   120.380    905.000     40,159.200     3.003    0.901
+Orthopaedic Surgery             355233      0.023        0.229      56.000 3,000.000 16,800.000 26,745,896.440     4.399    1.760
+Medical                         340750      0.022        0.006      18.940   109.900    731.498     87,250.000     3.027    0.865
+
+--- Violin / ECDF by form of payment ---
+                                                          rows  row_share  money_share  median_usd     p95_usd       p99_usd        max_usd  mean_log  std_log
+Form_of_Payment_or_Transfer_of_Value                                                                                                                          
+In-kind items and services                            13417941      0.868        0.205      19.880     125.000       398.330  1,800,238.420     3.141    0.863
+Cash or cash equivalent                                2042765      0.132        0.782      27.770   3,900.000     9,525.162 91,082,706.030     4.311    2.024
+Dividend, profit or other return on investment             255      0.000        0.007     999.600 354,982.599   479,845.760  6,791,927.770     7.755    2.911
+Stock, stock option, or any other ownership interest       207      0.000        0.003   7,198.000 203,251.260   398,395.470    400,093.000     9.009    2.146
+Stock option                                               104      0.000        0.002  15,300.000 197,670.748   429,609.854    432,646.530     8.780    2.668
+Stock                                                       27      0.000        0.001   3,000.000 257,421.260 1,183,333.000  1,500,000.000     7.998    2.630
+
+--- By nature of payment (top 10 by rows) ---
+                                                                                                                                                        rows  row_share  money_share  median_usd     p95_usd     p99_usd       max_usd  mean_log  std_log
+Nature_of_Payment_or_Transfer_of_Value                                                                                                                                                                                                                   
+Food and Beverage                                                                                                                                   14178046      0.917        0.151      19.640     117.180     156.150    88,000.000     3.077    0.753
+Travel and Lodging                                                                                                                                    608151      0.039        0.076     195.220     966.960   2,319.925    81,474.000     4.976    1.422
+Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program    235388      0.015        0.219   1,980.000   6,028.000  11,000.000 6,791,927.770     7.310    1.217
+Consulting Fee                                                                                                                                        188404      0.012        0.205   1,500.000   9,479.886  20,699.356 2,000,000.000     7.200    1.326
+Education                                                                                                                                             154129      0.010        0.021      62.500   2,500.000   4,000.000    54,577.850     4.128    1.728
+Gift                                                                                                                                                   28269      0.002        0.002      63.590     500.000   1,554.320    25,000.000     4.138    1.295
+Honoraria                                                                                                                                              16588      0.001        0.016   1,824.500   7,500.000  13,500.000   400,000.000     7.063    1.612
+Royalty or License                                                                                                                                     14389      0.001        0.181   4,393.000 132,958.728 468,586.099 9,150,084.070     8.251    2.301
+Compensation for serving as faculty or as a speaker for a medical education program                                                                    14110      0.001        0.012   1,462.500   6,750.000  15,000.000   151,757.140     7.054    1.466
+Long term medical supply or device loan                                                                                                                10678      0.001        0.004      99.700   5,000.000  24,935.836    97,000.000     5.148    1.435
+
+--- By recipient type ---
+                                                 rows  row_share  money_share  median_usd  p95_usd   p99_usd        max_usd  mean_log  std_log
+Covered_Recipient_Type                                                                                                                        
+Covered Recipient Physician                   9965643      0.645        0.912      21.310  467.670 4,000.000 91,082,706.030     3.425    1.283
+Covered Recipient Non-Physician Practitioner  5495656      0.355        0.088      19.060  118.050   513.840  1,619,275.550     3.061    0.846
+
+--- Bar charts as numbers ---
+Specialties: 121. The top 5 by amount hold 61.7% of the money
+Top 15 by total amount:
+ Covered_Recipient_Specialty_1    total_amount  n_payments  share_amount  share_payments
+          Orthopaedic Surgery 628,100,117.290      360544         0.229           0.023
+            Internal Medicine 606,466,461.720     3883434         0.221           0.246
+       Psychiatry & Neurology 177,849,407.070      877030         0.065           0.056
+                      Dentist 174,355,609.640      357416         0.064           0.023
+                  Dermatology 106,638,270.860      578579         0.039           0.037
+                      Surgery 106,609,329.600      309524         0.039           0.020
+         Neurological Surgery  84,473,740.960       87020         0.031           0.006
+                Ophthalmology  72,461,890.490      233930         0.026           0.015
+          Physician Assistant  59,548,379.260     1418181         0.022           0.090
+                       Family  58,984,675.680     1546626         0.021           0.098
+                   Pediatrics  57,223,474.630      261092         0.021           0.017
+              Family Medicine  55,830,293.730     1215496         0.020           0.077
+                    Radiology  55,650,477.490      122513         0.020           0.008
+           Nurse Practitioner  49,301,556.140     1145265         0.018           0.073
+      Obstetrics & Gynecology  41,156,857.440      264815         0.015           0.017
+Top 15 by number of payments:
+ Covered_Recipient_Specialty_1    total_amount  n_payments  share_amount  share_payments
+            Internal Medicine 606,466,461.720     3883434         0.221           0.246
+                       Family  58,984,675.680     1546626         0.021           0.098
+          Physician Assistant  59,548,379.260     1418181         0.022           0.090
+              Family Medicine  55,830,293.730     1215496         0.020           0.077
+           Nurse Practitioner  49,301,556.140     1145265         0.018           0.073
+       Psychiatry & Neurology 177,849,407.070      877030         0.065           0.056
+                  Dermatology 106,638,270.860      578579         0.039           0.037
+    Psychiatric/Mental Health  20,773,136.630      437400         0.008           0.028
+          Orthopaedic Surgery 628,100,117.290      360544         0.229           0.023
+                      Dentist 174,355,609.640      357416         0.064           0.023
+                      Medical  15,429,005.950      348189         0.006           0.022
+                      Surgery 106,609,329.600      309524         0.039           0.020
+                  Optometrist  28,431,081.420      267293         0.010           0.017
+      Obstetrics & Gynecology  41,156,857.440      264815         0.015           0.017
+                   Pediatrics  57,223,474.630      261092         0.021           0.017
+
+Process finished with exit code 0

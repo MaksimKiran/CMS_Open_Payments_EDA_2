@@ -1,0 +1,227 @@
+C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT\.venv312\Scripts\python.exe C:\Users\Maksi\PycharmProjects\DATA_MINING_CMS_PROJECT_VERSION2\code\characterize.py
+
+========================= SET A: original 10 features (clustering.py, k=5) =========================
+Median of each metric per cluster (ALL = all specialties):
+ set_A                                         0      1           2             3           4     ALL
+n_payments                           14,988.000 58.000 153,316.000 1,316,838.500 118,436.000 634.000
+n_companies                             281.000 10.000     519.500       826.500     287.500  79.000
+mean_amount                             128.248 36.227     207.121        42.519     801.633  55.693
+total_amount_M                            2.175  0.002      46.987        57.407      38.134   0.086
+n_recipients                          1,870.000 11.000   9,636.500    91,161.000   8,485.000 152.000
+gini                                      0.874  0.576       0.903         0.799       0.916   0.728
+top1_share                                0.123  0.339       0.072         0.014       0.163   0.227
+top10_share                               0.832  0.542       0.872         0.709       0.882   0.709
+type: Non-Physician Practitioner          0.000  1.000       0.000         1.000       0.000   1.000
+type: Physician                           1.000  0.000       1.000         0.000       1.000   0.000
+nature: Food and Beverage                 0.223  1.000       0.152         0.558       0.070   0.546
+nature: Consulting Fee                    0.162  0.000       0.303         0.090       0.380   0.054
+nature: Compensation for services ot      0.162  0.000       0.239         0.215       0.344   0.054
+pay_per_recipient                         7.293  3.749      12.936        16.473      10.981   5.840
+cash_share                                0.776  0.088       0.755         0.413       0.712   0.493
+inkind_share                              0.223  0.912       0.222         0.587       0.138   0.507
+rare_forms_share                          0.000  0.000       0.016         0.001       0.151   0.000
+net_degree                              281.000 10.000     519.500       826.500     287.500  79.000
+net_weighted_degree                   1,567.985 48.118   3,785.668     6,169.094   1,979.322 367.130
+
+Cluster 0: 57 specialties
+  largest by money: ['Orthopaedic Surgery', 'Psychiatry & Neurology', 'Dentist', 'Dermatology', 'Surgery']
+  Louvain communities of its specialties: {3: 28, 1: 8, 4: 7, 0: 6, 2: 5, 5: 3}
+  top companies (share of the cluster's money): {'Stryker Corporation': 0.067, 'Arthrex, Inc.': 0.063, 'DePuy Synthes Products, Inc.': 0.062}
+
+Cluster 1: 52 specialties
+  largest by money: ['Advanced Practice Midwife', 'Neuroscience', 'Chronic Care', 'Anesthesiologist Assistant', 'Registered Nurse']
+  Louvain communities of its specialties: {3: 46, 5: 2, 4: 1, 0: 1, 2: 1, 1: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.281, 'Organon Llc': 0.044, 'Astellas Pharma US Inc': 0.034}
+
+Cluster 2: 4 specialties
+  largest by money: ['Neurological Surgery', 'Pediatrics', 'Urology', 'Otolaryngology']
+  Louvain communities of its specialties: {4: 1, 5: 1, 2: 1, 0: 1}
+  top companies (share of the cluster's money): {'Medtronic, Inc.': 0.177, 'Globus Medical, Inc.': 0.055, 'Stryker Corporation': 0.05}
+
+Cluster 3: 6 specialties
+  largest by money: ['Internal Medicine', 'Physician Assistant', 'Family', 'Family Medicine', 'Nurse Practitioner']
+  Louvain communities of its specialties: {3: 3, 2: 2, 4: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.071, 'AstraZeneca Pharmaceuticals LP': 0.05, 'Amgen Inc.': 0.04}
+
+Cluster 4: 2 specialties
+  largest by money: ['Ophthalmology', 'Medical Genetics']
+  Louvain communities of its specialties: {2: 1, 5: 1}
+  top companies (share of the cluster's money): {'RxSight Inc': 0.14, 'Alcon Vision LLC': 0.118, 'Alcon Research LLC': 0.087}
+
+========================= SET B: 4 numeric features (clustering.py, k=5) =========================
+Median of each metric per cluster (ALL = all specialties):
+ set_B                                     0           1             2             3         4     ALL
+n_payments                           34.000 159,673.000 3,883,434.000 1,215,496.000 4,827.000 634.000
+n_companies                           8.000     581.000     1,123.000       822.000   182.000  79.000
+mean_amount                          36.986     207.121       156.168        43.048   133.883  55.693
+total_amount_M                        0.002      33.133       606.466        58.985     0.794   0.086
+n_recipients                          8.500  13,536.000   181,582.000    78,691.000   967.000 152.000
+gini                                  0.556       0.895         0.913         0.802     0.869   0.728
+top1_share                            0.385       0.045         0.005         0.027     0.123   0.227
+top10_share                           0.547       0.867         0.886         0.725     0.824   0.709
+type: Non-Physician Practitioner      1.000       0.000         0.000         1.000     0.000   1.000
+type: Physician                       0.000       1.000         1.000         0.000     1.000   0.000
+nature: Food and Beverage             0.996       0.144         0.159         0.554     0.223   0.546
+nature: Consulting Fee                0.000       0.252         0.273         0.083     0.162   0.054
+nature: Compensation for services ot  0.000       0.217         0.356         0.235     0.174   0.054
+pay_per_recipient                     2.854      10.286        21.387        18.022     7.293   5.840
+cash_share                            0.140       0.714         0.737         0.421     0.710   0.493
+inkind_share                          0.860       0.243         0.244         0.579     0.268   0.507
+rare_forms_share                      0.000       0.004         0.019         0.000     0.000   0.000
+net_degree                            8.000     581.000     1,123.000       822.000   182.000  79.000
+net_weighted_degree                  31.859   3,957.614    10,504.469     5,959.200 1,101.906 367.130
+
+Cluster 0: 62 specialties
+  largest by money: ['Neuroscience', 'Chronic Care', 'Anesthesiologist Assistant', 'Registered Nurse', 'Family Health']
+  Louvain communities of its specialties: {3: 50, 1: 6, 4: 2, 5: 2, 0: 1, 2: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.428, 'Stryker Corporation': 0.039, 'Boehringer Ingelheim Pharmaceuticals, Inc.': 0.038}
+
+Cluster 1: 24 specialties
+  largest by money: ['Orthopaedic Surgery', 'Dentist', 'Dermatology', 'Surgery', 'Neurological Surgery']
+  Louvain communities of its specialties: {4: 6, 0: 5, 3: 4, 2: 4, 5: 4, 1: 1}
+  top companies (share of the cluster's money): {'Stryker Corporation': 0.074, 'Arthrex, Inc.': 0.064, 'DePuy Synthes Products, Inc.': 0.063}
+
+Cluster 2: 1 specialties
+  largest by money: ['Internal Medicine']
+  Louvain communities of its specialties: {2: 1}
+  top companies (share of the cluster's money): {'AstraZeneca Pharmaceuticals LP': 0.052, 'ABBVIE INC.': 0.049, 'Amgen Inc.': 0.043}
+
+Cluster 3: 5 specialties
+  largest by money: ['Psychiatry & Neurology', 'Physician Assistant', 'Family', 'Family Medicine', 'Nurse Practitioner']
+  Louvain communities of its specialties: {3: 2, 2: 2, 4: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.121, 'LivaNova USA, Inc.': 0.047, 'Lilly USA, LLC': 0.031}
+
+Cluster 4: 29 specialties
+  largest by money: ['Optometrist', 'Allergy & Immunology', 'Psychiatric/Mental Health', 'Pain Medicine', 'Colon & Rectal Surgery']
+  Louvain communities of its specialties: {3: 21, 2: 2, 0: 2, 1: 2, 5: 1, 4: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.087, 'AstraZeneca Pharmaceuticals LP': 0.074, 'Bausch & Lomb Americas Inc.': 0.061}
+
+========================= SET C: 4 numeric features + cash share (clustering.py, k=5) =========================
+Median of each metric per cluster (ALL = all specialties):
+ set_C                                     0          1           2      3             4     ALL
+n_payments                           53.000 42,854.000 251,982.000 65.000 3,883,434.000 634.000
+n_companies                          12.000    352.000     609.000 10.000     1,123.000  79.000
+mean_amount                          59.626    350.775      70.507 34.395       156.168  55.693
+total_amount_M                        0.003     14.028      26.135  0.002       606.466   0.086
+n_recipients                         13.500  3,880.000  22,019.500 12.000   181,582.000 152.000
+gini                                  0.645      0.904       0.824  0.580         0.913   0.728
+top1_share                            0.406      0.110       0.028  0.334         0.005   0.227
+top10_share                           0.667      0.887       0.754  0.547         0.886   0.709
+type: Non-Physician Practitioner      1.000      0.000       0.518  1.000         0.000   1.000
+type: Physician                       0.000      1.000       0.482  0.000         1.000   0.000
+nature: Food and Beverage             0.498      0.091       0.413  1.000         0.159   0.546
+nature: Consulting Fee                0.000      0.304       0.147  0.000         0.273   0.054
+nature: Compensation for services ot  0.000      0.168       0.232  0.000         0.356   0.054
+pay_per_recipient                     2.775      7.866      11.151  3.818        21.387   5.840
+cash_share                            0.667      0.800       0.517  0.061         0.737   0.493
+inkind_share                          0.333      0.180       0.481  0.939         0.244   0.507
+rare_forms_share                      0.000      0.000       0.000  0.000         0.019   0.000
+net_degree                           12.000    352.000     609.000 10.000     1,123.000  79.000
+net_weighted_degree                  51.471  2,116.361   4,080.444 46.618    10,504.469 367.130
+
+Cluster 0: 30 specialties
+  largest by money: ['Clinical Nurse Specialist', 'Critical Care Medicine', 'Neuromusculoskeletal Medicine & OMM', 'Psychiatric/Mental Health, Adult', 'Oncology']
+  Louvain communities of its specialties: {3: 21, 1: 7, 0: 1, 4: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.052, 'Otsuka America Pharmaceutical, Inc.': 0.047, 'Arthrex, Inc.': 0.046}
+
+Cluster 1: 23 specialties
+  largest by money: ['Orthopaedic Surgery', 'Dentist', 'Neurological Surgery', 'Ophthalmology', 'Radiology']
+  Louvain communities of its specialties: {3: 6, 4: 5, 2: 4, 0: 4, 1: 2, 5: 2}
+  top companies (share of the cluster's money): {'Stryker Corporation': 0.092, 'Arthrex, Inc.': 0.085, 'DePuy Synthes Products, Inc.': 0.083}
+
+Cluster 2: 24 specialties
+  largest by money: ['Psychiatry & Neurology', 'Dermatology', 'Surgery', 'Physician Assistant', 'Family']
+  Louvain communities of its specialties: {3: 11, 2: 4, 5: 3, 0: 3, 4: 3}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.1, 'INTUITIVE SURGICAL, INC.': 0.047, 'Medtronic, Inc.': 0.034}
+
+Cluster 3: 43 specialties
+  largest by money: ['Advanced Practice Midwife', 'Neuroscience', 'Chronic Care', 'Registered Nurse', 'Family Health']
+  Louvain communities of its specialties: {3: 39, 5: 2, 4: 1, 2: 1}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.316, 'Organon Llc': 0.05, 'Astellas Pharma US Inc': 0.038}
+
+Cluster 4: 1 specialties
+  largest by money: ['Internal Medicine']
+  Louvain communities of its specialties: {2: 1}
+  top companies (share of the cluster's money): {'AstraZeneca Pharmaceuticals LP': 0.052, 'ABBVIE INC.': 0.049, 'Amgen Inc.': 0.043}
+
+========================= node2vec K-means (embedding.py, k=5) =========================
+Median of each metric per cluster (ALL = all specialties):
+ n2v_cluster                               0         1      2       3          4     ALL
+n_payments                           15.000    31.000 20.000 425.500 16,258.000 634.000
+n_companies                           4.500    15.000  6.000  31.000    291.000  79.000
+mean_amount                          76.970 1,782.473 36.174  29.927    110.654  55.693
+total_amount_M                        0.001     0.055  0.001   0.013      2.807   0.086
+n_recipients                          7.000    18.000  5.000  36.500  3,183.000 152.000
+gini                                  0.420     0.819  0.506   0.669      0.854   0.728
+top1_share                            0.316     0.385  0.466   0.358      0.108   0.227
+top10_share                           0.445     0.385  0.547   0.591      0.824   0.709
+type: Non-Physician Practitioner      0.000     0.000  1.000   1.000      0.000   1.000
+type: Physician                       1.000     1.000  0.000   0.000      1.000   0.000
+nature: Food and Beverage             0.193     0.022  1.000   0.909      0.279   0.546
+nature: Consulting Fee                0.000     0.806  0.000   0.000      0.145   0.054
+nature: Compensation for services ot  0.000     0.000  0.000   0.000      0.152   0.054
+pay_per_recipient                     2.061     1.722  2.800  15.930      7.382   5.840
+cash_share                            0.944     0.811  0.103   0.141      0.617   0.493
+inkind_share                          0.056     0.189  0.897   0.859      0.380   0.507
+rare_forms_share                      0.000     0.000  0.000   0.000      0.000   0.000
+net_degree                            4.500    15.000  6.000  31.000    291.000  79.000
+net_weighted_degree                  18.927    87.392 25.735 163.799  1,691.076 367.130
+
+Cluster 0: 6 specialties
+  largest by money: ['Dental Hygienist', 'Denturist', 'Dental Assistant', 'Dental Therapist', 'Advanced Practice Dental Therapist']
+  Louvain communities of its specialties: {1: 6}
+  top companies (share of the cluster's money): {'Ultradent Products Inc': 0.59, 'Air Techniques, Inc.': 0.154, 'Zest Holdings, LLC': 0.087}
+
+Cluster 1: 1 specialties
+  largest by money: ['Clinical Pharmacology']
+  Louvain communities of its specialties: {2: 1}
+  top companies (share of the cluster's money): {'Alkermes, Inc.': 0.385, 'Eli Lilly and Company': 0.335, 'Esperion Therapeutics, Inc.': 0.177}
+
+Cluster 2: 31 specialties
+  largest by money: ['Registered Nurse', 'Licensed Practical Nurse', 'Diabetes Educator', 'Emergency', 'Wound Care']
+  Louvain communities of its specialties: {3: 29, 0: 1, 4: 1}
+  top companies (share of the cluster's money): {'AstraZeneca Pharmaceuticals LP': 0.131, 'Merck Sharp & Dohme LLC': 0.11, 'Tandem Diabetes Care, Inc.': 0.073}
+
+Cluster 3: 6 specialties
+  largest by money: ['Psychiatric/Mental Health, Adult', 'Psychiatric/Mental Health, Child & Family', 'Psychiatric/Mental Health, Child & Adolescent', 'School', 'Psychiatric/Mental Health, Geropsychiatric']
+  Louvain communities of its specialties: {3: 6}
+  top companies (share of the cluster's money): {'Otsuka America Pharmaceutical, Inc.': 0.402, 'ABBVIE INC.': 0.118, 'Axsome Therapeutics, Inc.': 0.115}
+
+Cluster 4: 77 specialties
+  largest by money: ['Orthopaedic Surgery', 'Internal Medicine', 'Psychiatry & Neurology', 'Dentist', 'Dermatology']
+  Louvain communities of its specialties: {3: 42, 2: 9, 4: 9, 0: 7, 5: 7, 1: 3}
+  top companies (share of the cluster's money): {'ABBVIE INC.': 0.055, 'Stryker Corporation': 0.044, 'Medtronic, Inc.': 0.042}
+
+========================= node2vec clusters of ALL nodes =========================
+
+Cluster 0: 126 companies, 8 specialties; median company degree 2
+  Louvain communities: {1: 128, 0: 2, 5: 1, 4: 1, 3: 1, 2: 1}
+  top companies: ['Envista Holdings Corporation', 'Straumann USA LLC', 'LIGHTFORCE ORTHODONTICS, INC.', 'OraPharma, a division of Bausch Health US, LLC', 'Zest Holdings, LLC']
+  top specialties: ['Dentist', 'Oral & Maxillofacial Surgery', 'Dental Hygienist', 'Denturist', 'Advanced Practice Dental Therapist']
+
+Cluster 1: 77 companies, 2 specialties; median company degree 2
+  Louvain communities: {5: 70, 2: 7, 4: 1, 0: 1}
+  top companies: ['RxSight Inc', 'Sight Sciences, Inc.', 'Tarsus Pharmaceuticals, Inc.', 'Rayner Intraocular Lenses Limited', 'Optos, Inc.']
+  top specialties: ['Ophthalmology', 'Optometrist']
+
+Cluster 2: 115 companies, 3 specialties; median company degree 3
+  Louvain communities: {0: 101, 2: 8, 3: 5, 5: 3, 1: 1}
+  top companies: ['LSI SOLUTIONS INC', 'BLUEWIND MEDICAL', 'Olympus Corporation of the Americas', 'Edap Technomed Inc', 'Gen-Probe, Inc.']
+  top specialties: ['Obstetrics & Gynecology', 'Urology', 'College Health']
+
+Cluster 3: 960 companies, 104 specialties; median company degree 21
+  Louvain communities: {3: 351, 2: 232, 0: 191, 4: 173, 5: 106, 1: 11}
+  top companies: ['ABBVIE INC.', 'AstraZeneca Pharmaceuticals LP', 'Abbott Laboratories', 'Lilly USA, LLC', 'Merck Sharp & Dohme LLC']
+  top specialties: ['Physician Assistant', 'Surgery', 'Family', 'Nurse Practitioner', 'Family Medicine']
+
+Cluster 4: 218 companies, 1 specialties; median company degree 2
+  Louvain communities: {2: 191, 0: 23, 5: 4, 3: 1}
+  top companies: ['INSTRUMENTATION LABORATORY COMPANY', 'Kaneka Medical America LLC', 'ROCHE DIAGNOSTICS INTERNATIONAL LTD', 'Asklepios Biopharmaceutical Inc.', 'Otsuka Pharmaceutical Co., Ltd.']
+  top specialties: ['Internal Medicine']
+
+Cluster 5: 310 companies, 3 specialties; median company degree 3
+  Louvain communities: {4: 303, 0: 6, 2: 3, 5: 1}
+  top companies: ['Pinnacle, Inc', '4WEB, Inc.', 'Centinel Spine, LLC', 'DePuy Synthes Products, Inc.', 'Kuros Biosciences USA, Inc']
+  top specialties: ['Orthopaedic Surgery', 'Neurological Surgery', 'Podiatrist']
+
+Process finished with exit code 0
