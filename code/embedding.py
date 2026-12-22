@@ -60,7 +60,8 @@ spec_emb, spec_emb2 = emb.loc[specialties], emb2.loc[specialties]
 
 # The clusterings from clustering.py: A = original 10 features, B = 4 numeric features, C = 4 numeric + cash share (k=5)
 versions = pd.read_csv(DATA_DIR / "clustering" / "specialty_clusters_all_versions.csv", keep_default_na=False)
-versions = versions.set_index(SPECIALTY).rename(columns=lambda c: c.replace("cluster_", "")).reindex(specialties)
+versions = versions.set_index(SPECIALTY)[["cluster_A", "cluster_B", "cluster_C"]]  # the sets at k=5 (the CSV also has the best-k columns)
+versions = versions.rename(columns=lambda c: c.replace("cluster_", "")).reindex(specialties)
 ok = versions.notna().all(axis=1).values  # specialties that exist in both tables
 louvain = pd.read_csv(DATA_DIR / "network" / "nodes.csv", keep_default_na=False).set_index("node")["community"]
 

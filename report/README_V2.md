@@ -19,6 +19,31 @@ Every claim points to a number in a script output, written like this: *(script â
 
 Run order: `preprocess.py`, `stats.py`, `network.py`, `clustering.py`, `anomaly.py`, `embedding.py`, `characterize.py`.
 
+## What is in the `data/` folder
+
+A short map of the tables, so the files can be understood without opening them. "Company" is always the column `Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name` and "specialty" is `Covered_Recipient_Specialty_1`. Amounts are in US dollars, `n_payments` is the number of individual payments behind a total, and every `log_` column is log(1 + value). Cluster numbers are arbitrary labels (cluster 0 of one table has nothing to do with cluster 0 of another).
+
+| File (created by) | Rows | One row is | Main columns |
+|---|---|---|---|
+| `raw_data.csv`, `raw_data_cache.parquet` (download, `preprocess.py`) | 15,498,687 | one payment record from CMS General Payments 2024, hospitals included | the 14 loaded CMS columns (company, recipient ID, hospital ID, recipient type, state, specialty, amount, date, nature, form, number of payments, product indicator, product name, record ID) |
+| `general_payments_2024_clean.parquet` (`preprocess.py`) | 15,461,299 | one payment to a physician or non-physician practitioner (no hospitals) | the raw columns without the hospital ID, with standardized company names and a one-level specialty, plus `Log_Amount` |
+| `teaching_hospitals_2024.parquet` (`preprocess.py`) | 37,388 | one payment to a teaching hospital | like the clean table, but with `Teaching_Hospital_ID` instead of the profile ID and no specialty; has `Log_Amount` |
+| `aggregates/company_specialty.csv` (`preprocess.py`) | about 26,263 | one company paying one specialty | company, specialty, `total_amount`, `n_payments`, `n_recipients` (distinct recipients), `mean_amount` (total per payment). Builds the network |
+| `aggregates/company_physician.csv` (`preprocess.py`) | 4,605,649 | one company paying one recipient (physician or practitioner) | company, `Covered_Recipient_Profile_ID`, `total_amount`, `n_payments` |
+| `aggregates/specialty_year.csv` (`preprocess.py`) | 121 | one specialty (the year is always 2024) | specialty, `total_amount`, `n_payments` |
+| `network/nodes.csv` (`network.py`) | 1,927 | one node of the company-specialty network | `node`, `kind` (company or specialty), `degree`, `weighted_degree`, `degree_centrality`, `community` (Louvain) |
+| `network/edges.csv` (`network.py`) | about 26,263 | one company-specialty link | `company`, `specialty`, `total_amount`, `n_payments`, `n_recipients`, `payments_per_recipient` |
+| `network/communities.csv` (`network.py`) | 6 | one Louvain community | `community`, `n_companies`, `n_specialties`, `top_companies`, `top_specialties` |
+| `network/independent_medical_examiner_nodes.csv` (`network.py`) | 60 | one node of the company-physician network of Independent Medical Examiner | like `nodes.csv`, with `kind` = company or physician |
+| `clustering/specialty_clusters.csv` (`clustering.py`) | 121 | one specialty and its profile | specialty, `n_payments`, `total_amount`, `n_companies`, `mean_amount`, `log_total_amount`, `log_mean_amount`, six `share_` columns (share of the specialty's money paid as in-kind, cash, dividend/profit, stock/ownership interest, stock option, stock), `cluster` (set A at k=5) |
+| `clustering/specialty_clusters_all_versions.csv` (`clustering.py`) | 121 | one specialty | specialty and the cluster labels `cluster_A`, `cluster_B`, `cluster_C` (k=5) and `cluster_A_best`, `cluster_B_best`, `cluster_C_best` (best k of each set) |
+| `embedding/embeddings.csv` (`embedding.py`) | 1,927 | one node of the network | `node`, `kind` (company or specialty), `dim_0` to `dim_63` (the node2vec vector), `specialty_cluster` (K-means k=5, only filled for specialties), `all_nodes_cluster` (K-means k=6 on all nodes) |
+| `anomaly/flagged_cases.csv` (`anomaly.py`) | 14,697 | one flagged case of one indicator | `indicator` (1 to 5), `entity` (what is flagged, parts separated by " \| ": specialty and recipient ID for indicator 1, company and recipient ID for 2, company and specialty for 3 and 5, the specialty for 4), `key_value` (z-score for 1 and 3, number of payments for 2, Gini for 4, share of the specialty total for 5), `cutoff` (the rule in words) |
+
+Set A is the original 10 features, set B the 4 numeric ones, and set C the 4 numeric ones plus the cash share (section 4).
+
+---
+
 ## Scoreboard: old vs new
 
 | Metric | Old | New | Source |
@@ -295,7 +320,7 @@ What this shows:
 
 **Which to present:** k=3 is the statistically best and k=5 is the more detailed one, so the report should show both and say that the best silhouette went to the simplest structure.
 
-Careful with the files: `specialty_clusters_all_versions.csv` now holds B and C at k=3 (A at k=5). Sections 6 and 7 of this document use the k=5 labels of B and C, so rerunning `embedding.py` or `characterize.py` on the current CSV would change them.
+About the files: `clustering.py` now saves both versions of every set in `specialty_clusters_all_versions.csv`: `cluster_A`, `cluster_B` and `cluster_C` at k=5 (the fair comparison, used by sections 6 and 7) and `cluster_A_best`, `cluster_B_best` and `cluster_C_best` at the best k of each set (the highest silhouette between k=3 and k=8, which is k=5 for A and k=3 for B and C). `embedding.py` uses only the k=5 columns, and `characterize.py` also describes the best-k sets whenever they differ from the k=5 ones.
 
 ### What stayed the same and what changed across A, B and C
 
@@ -312,7 +337,7 @@ What changed:
 * A's catch-all cluster 0 (57 specialties) splits into three parts in B (12, 19 and 25 specialties) and three in C (21, 19 and 17)
 * Medical Genetics and Ophthalmology only form their own cluster in A, where the rare payment forms are used. In B and C they join ordinary groups, which confirms that their cluster came from the rare forms
 
-**Interpretation for the report:** the payment-form columns were responsible for the odd clusters (the isolated pair and the isolated trio), but the main structure, small versus middle versus big versus high-volume, survives without them. Dropping the rare forms gives a cleaner and more explainable picture, while using only the cash share (set C) adds one useful split without bringing the oddballs back. Section 7 adds recipient type, concentration and top companies to this reading.
+**Interpretation for the report:** the payment-form columns were responsible for the odd clusters (the isolated pair and the isolated trio), but the main structure, small versus middle versus big versus high-volume, survives without them. Dropping the rare forms gives a cleaner and more explainable picture, while using only the cash share (set C) adds one useful split without bringing the oddballs back. Section 7 adds recipient type, concentration and top companies to this reading, for k=5 and for k=3.
 
 ### Open questions
 
@@ -527,6 +552,27 @@ For each clustering (set A, set B, set C and the node2vec clusters) the script p
 
 So set C's extra split has a meaning beyond size: the big specialties separate into a device-company world (cluster 1: few, large, cash payments) and a pharma-and-meals world (cluster 2: many, smaller payments).
 
+### Sets B and C at their best k (k=3)
+
+The script also describes the k=3 versions (*characterize.py â†’ "SET B at its best k" and "SET C at its best k"*). Set A is not repeated, because its best k is 5 as well.
+
+| Cluster | Specialties | Payments | Companies | Total (\$M) | Side | Gini | Top 10% of recipients get | Top company (share of cluster money) |
+|---|---|---|---|---|---|---|---|---|
+| B0, big and mid-size | 45 | 70,166 | 439 | 14.0 | physician | 0.891 | 84.8% | Stryker (6.3%) |
+| B1, front-line high volume | 5 | 1,418,181 | 831 | 59.0 | practitioner | 0.802 | 72.5% | AbbVie (7.1%) |
+| B2, tiny | 71 | 51 | 10 | 0.002 | practitioner | 0.584 | 56.8% | AbbVie (18.4%) |
+| C0, front-line high volume | 5 | 1,418,181 | 831 | 59.0 | practitioner | 0.802 | 72.5% | AbbVie (7.1%) |
+| C1, tiny | 67 | 37 | 8 | 0.002 | practitioner | 0.572 | 55.3% | AbbVie (21.0%) |
+| C2, big and mid-size | 49 | 67,906 | 434 | 8.6 | physician | 0.891 | 85.4% | Stryker (6.3%) |
+
+(medians). The three-way split lines up with the three things above: size, recipient type and payers.
+
+* **Big and mid-size (B0 and C2):** the physician side, a median of 7,631 recipients in B0, mean payment of about \$195 (B0) and \$171 (C2), 73% to 74% cash, and the money comes from fees (24.7% consulting and 22.5% compensation for services in B0). Led by device companies (Stryker 6.3%, Arthrex 5.4%, DePuy Synthes 5.3%), and the specialties are spread over all six Louvain communities (17, 7, 7, 7, 5 and 2 in B0)
+* **Front-line high volume (B1 and C0, the same 5 specialties):** Internal Medicine, Physician Assistant, Family, Family Medicine and Nurse Practitioner. 831 companies, 103,631 recipients, the cluster where the top recipient holds the least (0.7% of the money), 18.0 payments per recipient, and 55% of the money is meals. Pharma-led (AbbVie 7.1%, AstraZeneca 5.0%, Amgen 4.0%)
+* **Tiny (B2 and C1):** a median of 10 recipients and 8 to 10 paying companies, 96% to 98% of the money is meals, 17% to 22% cash, and the top recipient holds 38% of the money. AbbVie pays 18.4% (B2) and 21.0% (C1) of the cluster's money, and 58 of the 71 (B2) and 55 of the 67 (C1) specialties are in Louvain community 3. The AbbVie share is lower than in the k=5 tiny clusters (28.1%, 42.8% and 31.6%) because the k=3 tiny cluster is bigger and more mixed
+
+The Gini falls step by step from the big cluster to the tiny one (0.891, 0.802, 0.584 in B), which is the same ladder as in the k=5 version. So the main message of the characterization does not depend on k: the clusters are size, recipient type and payers, and the k=3 version simply gives the coarsest cut of it.
+
 ### The node2vec clusters (k=5)
 
 | Cluster | Specialties | Payments | Companies | Total (\$M) | Side | Gini | Top company (share of cluster money) |
@@ -569,6 +615,7 @@ Five of the six clusters sit almost entirely inside one Louvain community (the s
 * The clusters are about **size, recipient type and who pays**. Payment form comes second, and it mostly follows size
 * The money sits in the physician-side clusters, where the top 10% of recipients get 82% to 89% of the cluster's money (A, B and C), very close to the overall figure of 90.3% in `stats.py`
 * The tiny practitioner-side specialties have a much lower Gini (0.556 to 0.645) but a top recipient with 33% to 41% of the money. That is not a sign of concentration, it is because a median tiny specialty has only 8 to 14 recipients. It is also the reason behind the minimum of 30 recipients per specialty in the anomaly indicators
+* The same three things explain the k=3 versions of B and C, so the conclusions do not depend on the choice of k
 * **Consistent with the anomaly step:** Chronic Care and Neuroscience, which are among the largest specialties of the tiny clusters (A's cluster 1, B's cluster 0, C's cluster 3), are the pairs where AbbVie holds 96.5% and 82.0% of the specialty total in indicator 5
 * **Consistent with the network step:** AbbVie and the big pharma community are all over the tiny specialties (46 of 52, 50 of 62 and 39 of 43 specialties in Louvain community 3), and the hub structure explains why the big specialties look alike to node2vec
 

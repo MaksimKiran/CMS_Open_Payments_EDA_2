@@ -154,7 +154,8 @@ print("\nSaved specialty_clusters.csv and cluster_profile_heatmap.png")
 
 # ===== START NEW: feature sets A (original 10), B (4 numeric), C (4 numeric + cash share). Everything above is the original script =====
 from sklearn.metrics import adjusted_rand_score
-K_COMPARE = 5  # for A has highest silhouette
+K_COMPARE = 5                # the same k for all sets, so that they can be compared fairly
+K_BEST_RANGE = range(3, 9)   # the best k of a set = the highest silhouette in this range (k=2 is a trivial split, so it is skipped)
 CASH_COL = "share_Cash or cash equivalent"
 INKIND_COL = "share_In-kind items and services"
 numeric_cols = ["n_payments", "log_total_amount", "log_mean_amount", "n_companies"]
@@ -169,48 +170,59 @@ print(cash_inkind.describe().round(4).to_string())
 print("Specialties where cash + in-kind is below 95%:")
 print(profile.assign(cash_plus_inkind=cash_inkind).loc[cash_inkind < 0.95, [SPECIALTY, "share_rare_forms", "cash_plus_inkind"]].round(4).to_string(index=False))
 
-labels = {"A": profile["cluster"]}  # A = the original clustering above (k=5, 10 features)
-for name, cols in feature_sets.items():
-    X = StandardScaler().fit_transform(profile[cols])
-    print(f"\n[Set {name}: {len(cols)} features] Choosing number of clusters:")
-    for k in range(2, 13):
-        model = KMeans(n_clusters=k, random_state=42, n_init=10)
-        k_labels = model.fit_predict(X)
-        smallest_cluster = pd.Series(k_labels).value_counts().min()
-        print(f"k={k}, silhouette score={silhouette_score(X, k_labels):.3f}, inertia={model.inertia_:.1f}, smallest cluster size={smallest_cluster}")
-    if name == "A":
-        continue  # the details of A were already printed by the original script above
-    K_COMPARE = 3 # highest silhouette for sets B and C
-    labels[name] = pd.Series(KMeans(n_clusters=K_COMPARE, random_state=42, n_init=10).fit_predict(X), index=profile.index)
-    print(f"\n[Set {name}] Using k={K_COMPARE}")
+def describe_clusters(title, cols, X, labels_k):
+    # Same printout as the original script, for one clustering of a feature set
+    print(f"\n{title}")
     print("Number of specialties per cluster:")
-    print(labels[name].value_counts().sort_index())
-
+    print(labels_k.value_counts().sort_index())
     scaled = pd.DataFrame(X, columns=cols)
-    scaled["cluster"] = labels[name].values
+    scaled["cluster"] = labels_k.values
     print("\nCluster profile (standardized feature averages):")
     print(scaled.groupby("cluster").mean().round(2).to_string())
-
     # Columns that are not features of this set are printed for information only
     info_cols = list(dict.fromkeys(numeric_cols + [CASH_COL, INKIND_COL, "share_rare_forms"]))
     print("\nCluster profile (raw values; columns that are not features of this set are for information only):")
-    print(profile[info_cols].groupby(labels[name].values).mean().rename_axis("cluster").round(4).to_string())
-
+    print(profile[info_cols].groupby(labels_k.values).mean().rename_axis("cluster").round(4).to_string())
     print("\nSpecialties per cluster:")
-    for cluster_id in sorted(labels[name].unique()):
-        names = profile[labels[name] == cluster_id][SPECIALTY].tolist()
+    for cluster_id in sorted(labels_k.unique()):
+        names = profile[labels_k == cluster_id][SPECIALTY].tolist()
         print(f"\nCluster {cluster_id} ({len(names)} specialties):")
         print(names)
 
+labels = {}  # the key is the set name for k=K_COMPARE, and "<set>_best" for the best k of the set
+best_k = {}
+for name, cols in feature_sets.items():
+    X = StandardScaler().fit_transform(profile[cols])
+    print(f"\n[Set {name}: {len(cols)} features] Choosing number of clusters:")
+    scores = {}
+    for k in range(2, 13):
+        model = KMeans(n_clusters=k, random_state=42, n_init=10)
+        k_labels = model.fit_predict(X)
+        scores[k] = silhouette_score(X, k_labels)
+        smallest_cluster = pd.Series(k_labels).value_counts().min()
+        print(f"k={k}, silhouette score={scores[k]:.3f}, inertia={model.inertia_:.1f}, smallest cluster size={smallest_cluster}")
+    best_k[name] = max(K_BEST_RANGE, key=lambda k: scores[k])
+    print(f"Best k of set {name} by silhouette (k={K_BEST_RANGE[0]} to {K_BEST_RANGE[-1]}): k={best_k[name]} (silhouette {scores[best_k[name]]:.3f})")
+
+    for key, k in [(name, K_COMPARE), (f"{name}_best", best_k[name])]:
+        labels[key] = pd.Series(KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X), index=profile.index)
+        if key == f"{name}_best" and k == K_COMPARE:
+            continue  # same clustering as above, nothing new to print
+        if key == "A":
+            continue  # the details of A at k=5 were already printed by the original script above
+        describe_clusters(f"[Set {name}] Using k={k}" if key == name else f"[Set {name} at its best k] Using k={k}", cols, X, labels[key])
+
 # Comparison of the versions
-set_names = list(labels)
-ari = pd.DataFrame([[adjusted_rand_score(labels[a], labels[b]) for b in set_names] for a in set_names],
-                   index=set_names, columns=set_names)
-print("\nAgreement between the versions (ARI, 1 = identical):")
-print(ari.round(3).to_string())
-for a, b in [("A", "B"), ("A", "C"), ("B", "C")]:
-    print(f"\nSet {a} (rows) vs set {b} (columns):")
-    print(pd.crosstab(labels[a], labels[b]).to_string())
+def compare(keys, title):
+    ari = pd.DataFrame([[adjusted_rand_score(labels[a], labels[b]) for b in keys] for a in keys], index=keys, columns=keys)
+    print(f"\nAgreement between the versions, {title} (ARI, 1 = identical):")
+    print(ari.round(3).to_string())
+    for a, b in [(keys[0], keys[1]), (keys[0], keys[2]), (keys[1], keys[2])]:
+        print(f"\n{a} (rows) vs {b} (columns):")
+        print(pd.crosstab(labels[a], labels[b]).to_string())
+
+compare(["A", "B", "C"], f"all at k={K_COMPARE}")
+compare(["A_best", "B_best", "C_best"], "each at its best k")
 
 # Compare with the node2vec clusters (only if embedding.py was already run)
 emb_path = DATA_DIR / "embedding" / "embeddings.csv"
@@ -218,11 +230,11 @@ if emb_path.exists():
     n2v = pd.read_csv(emb_path, usecols=["node", "specialty_cluster"], keep_default_na=False, na_values=[""])
     n2v = n2v.set_index("node")["specialty_cluster"].reindex(profile[SPECIALTY]).values
     known = ~pd.isna(n2v)
-    print("\nARI with node2vec clusters:",
-          {n: round(adjusted_rand_score(n2v[known], labels[n].values[known]), 3) for n in set_names})
+    print("\nARI with node2vec clusters (k=5):",
+          {n: round(adjusted_rand_score(n2v[known], labels[n].values[known]), 3) for n in labels})
 
-# One CSV with the labels of all versions
-pd.DataFrame({SPECIALTY: profile[SPECIALTY], **{f"cluster_{n}": labels[n] for n in set_names}}) \
+# One CSV with the labels of all versions: cluster_A/B/C at k=K_COMPARE, and cluster_A/B/C_best at the best k of each set
+pd.DataFrame({SPECIALTY: profile[SPECIALTY], **{f"cluster_{n}": labels[n] for n in labels}}) \
     .to_csv(OUT_DIR / "specialty_clusters_all_versions.csv", index=False)
 print("\nSaved specialty_clusters_all_versions.csv")
 # ===== END NEW =====

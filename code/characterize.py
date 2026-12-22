@@ -56,7 +56,13 @@ sp["louvain"] = net["community"]
 for v in ("A", "B", "C"):
     sp[f"set_{v}"] = versions[f"cluster_{v}"]
 sp["n2v_cluster"] = emb["specialty_cluster"].reindex(sp.index).astype("Int64")
-label_cols = ["set_A", "set_B", "set_C", "n2v_cluster", "louvain"]
+# The sets at their best k (clustering.py); only described if the best k is not the same as the k=5 clustering
+best_sets = {}
+for v in ("A", "B", "C"):
+    if versions[f"cluster_{v}_best"].nunique() != versions[f"cluster_{v}"].nunique():
+        sp[f"set_{v}_best"] = versions[f"cluster_{v}_best"]
+        best_sets[v] = versions[f"cluster_{v}_best"].nunique()
+label_cols = ["set_A", "set_B", "set_C", "set_A_best", "set_B_best", "set_C_best", "n2v_cluster", "louvain"]
 metrics = [c for c in sp.columns if c not in label_cols]
 del df
 
@@ -75,6 +81,8 @@ def describe(name, col):
 describe("SET A: original 10 features (clustering.py, k=5)", "set_A")
 describe("SET B: 4 numeric features (clustering.py, k=5)", "set_B")
 describe("SET C: 4 numeric features + cash share (clustering.py, k=5)", "set_C")
+for v, k in best_sets.items():
+    describe(f"SET {v} at its best k (clustering.py, k={k})", f"set_{v}_best")
 describe("node2vec K-means (embedding.py, k=5)", "n2v_cluster")
 
 # All-node clusters (companies and specialties together), compared with the Louvain communities
